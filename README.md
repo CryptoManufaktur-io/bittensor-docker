@@ -3,7 +3,7 @@
 This is Bittensor Docker v0.1.0
 
 Docker deployment for a Bittensor Subtensor archive node using the official
-`ghcr.io/opentensor/subtensor` image.
+`ghcr.io/raofoundation/subtensor` image.
 
 ## Quick Start
 
@@ -27,8 +27,8 @@ Key variables in `.env` (see `default.env` for full reference):
 
 | Variable | Default | Description |
 |---|---|---|
-| `SUBTENSOR_DOCKER_REPO` | `ghcr.io/opentensor/subtensor` | Subtensor image repository |
-| `SUBTENSOR_DOCKER_TAG` | `v3.3.13-393` | Subtensor image tag |
+| `SUBTENSOR_DOCKER_REPO` | `ghcr.io/raofoundation/subtensor` | Subtensor image repository |
+| `SUBTENSOR_DOCKER_TAG` | `v508` | Subtensor image tag |
 | `NETWORK` | `finney` | Metrics label only; chain spec is set in compose |
 | `PRUNING` | `archive` | `archive` for full history, `256` for pruned |
 | `RPC_PORT` | `9944` | Primary RPC port (HTTP + WebSocket) |

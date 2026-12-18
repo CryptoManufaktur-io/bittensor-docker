@@ -17,6 +17,7 @@ services:
     volumes:
       - subtensor-data:/data
       - ./bittensor/entrypoint-wrapper.sh:/usr/local/bin/entrypoint-wrapper.sh:ro
+      - ./bittensor/healthcheck.sh:/usr/local/bin/healthcheck.sh:ro
     environment:
       - SNAPSHOT=${SNAPSHOT:-}
       - EXTRA_FLAGS=${EXTRA_FLAGS:-}
@@ -36,12 +37,9 @@ services:
       - --prometheus-external
     healthcheck:
       test:
-        - CMD-SHELL
-        - >-
-          curl -sf -X POST
-          -H 'Content-Type: application/json'
-          -d '{"jsonrpc":"2.0","method":"system_health","params":[],"id":1}'
-          http://localhost:9944 | grep -q '"result"'
+        - CMD
+        - bash
+        - /usr/local/bin/healthcheck.sh
       interval: 30s
       timeout: 10s
       retries: 3

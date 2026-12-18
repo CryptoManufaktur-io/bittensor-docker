@@ -9,7 +9,7 @@ See CONTRIBUTING.md for PR workflow and linting setup.
 - `bittensor/entrypoint-wrapper.sh` — snapshot restore + EXTRA_FLAGS, then chains to upstream `/entrypoint.sh`.
 - `scripts/check_sync.sh` — sync checker (Substrate JSON-RPC). Exit codes: 0=synced, 1=syncing, 2=diverged, 3=local_rpc_error, 4=public_rpc_error, 5=config_error, 6=tool_dep_error, 7=container_error.
 - `default.env` — environment template (source of truth for all variables).
-- No custom Dockerfile — uses pre-built `ghcr.io/opentensor/subtensor` image directly.
+- No custom Dockerfile — uses pre-built `ghcr.io/raofoundation/subtensor` image directly.
 
 ## Build & Validate
 ```bash
